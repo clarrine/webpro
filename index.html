@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Neighbours across Mombasa coming together to clear streets, drains, and shoreline paths." />
+  <title>MtaaClean Mombasa — Neighbours caring for our coast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="MtaaClean Mombasa home">
+      <svg class="brand-logo" width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 4C16.536 4 4 16.536 4 32C4 47.464 16.536 60 32 60C47.464 60 60 47.464 60 32C60 22 54 12 44 7C39 4.8 35.5 4 32 4Z" fill="#1F4D3B"/>
+        <path d="M32 14C25 22 23 30 27 38C31 32 36 26 32 14Z" fill="#D7ED9F"/>
+        <path d="M33 21C39 24 43 30 40 37C36 33 33 28 33 21Z" fill="#F2DBA4"/>
+        <path d="M14 43C20 39 26 45 32 42C38 39 44 45 50 42" stroke="#FFFDF8" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M18 50C23 47 28 51 33 49C38 47 43 51 47 49" stroke="#C85D3B" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>MtaaClean <em>Mombasa</em></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#story">Why we started</a>
+      <a href="#noticeboard">This week's spots</a>
+      <a href="#better-together">Cleared spots</a>
+    </nav>
+    <a class="header-link" href="#noticeboard">Lend a hand</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="kicker">Mombasa • Community Noticeboard</p>
+        <h1 id="hero-title">A cleaner coast starts <em>right outside our doors.</em></h1>
+        <p class="hero-lead">
+          When heavy rain hits Old Town or Kongowea, plastic from street drains washes straight into Tudor Creek and the ocean. We are neighbours meeting for 30–45 minutes a week to clear the places we walk, fish, and live around.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#noticeboard">See where neighbours are meeting</a>
+          <button type="button" class="btn btn-secondary" id="open-add-modal">Share a spot that needs care</button>
+        </div>
+        <blockquote class="neighbor-quote">
+          <p>“You don’t need a big organisation to clear one blocked drain before the tide comes in. Just two or three neighbours and a couple of gunny bags.”</p>
+          <footer>— Amina &amp; Juma, Tudor Creek morning crew</footer>
+        </blockquote>
+      </div>
+
+      <figure class="hero-photo">
+        <img
+          src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85"
+          alt="Early morning sunlight over calm coastal water in Mombasa"
+        />
+        <figcaption>Early morning along the creek — clear streets mean cleaner water for everyone who depends on the sea.</figcaption>
+      </figure>
+    </section>
+
+    <section class="story-band" id="story" aria-labelledby="story-title">
+      <div class="story-heading">
+        <p class="kicker">How neighbours pitch in</p>
+        <h2 id="story-title">No pressure. Just show up when you can.</h2>
+      </div>
+      <div class="story-notes">
+        <div class="note-item">
+          <span class="note-num">1.</span>
+          <div>
+            <h3>Pick a spot on your route</h3>
+            <p>Check the noticeboard below for a street drain, market edge, or footpath near where you already live or pass by.</p>
+          </div>
+        </div>
+        <div class="note-item">
+          <span class="note-num">2.</span>
+          <div>
+            <h3>Bring whatever you have</h3>
+            <p>Spare gloves, an empty gunny bag, or simply 20 minutes of your Saturday morning before the sun gets too hot.</p>
+          </div>
+        </div>
+        <div class="note-item">
+          <span class="note-num">3.</span>
+          <div>
+            <h3>Mark it cleared together</h3>
+            <p>Once the bags are gathered and moved to the collection point, log the spot so the whole mtaa sees what got done.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="board-section" id="noticeboard" aria-labelledby="board-title">
+      <div class="board-header">
+        <div>
+          <p class="kicker">Open clean-ups</p>
+          <h2 id="board-title">Where neighbours are meeting next</h2>
+        </div>
+        <div class="area-tabs" role="group" aria-label="Filter by neighbourhood">
+          <button type="button" class="tab-btn active" data-area="All">All of Mombasa</button>
+          <button type="button" class="tab-btn" data-area="Tudor Creek">Tudor Creek</button>
+          <button type="button" class="tab-btn" data-area="Old Town">Old Town</button>
+          <button type="button" class="tab-btn" data-area="Kongowea">Kongowea</button>
+          <button type="button" class="tab-btn" data-area="Likoni">Likoni</button>
+          <button type="button" class="tab-btn" data-area="Nyali">Nyali</button>
+        </div>
+      </div>
+
+      <p class="status-banner" id="status-message" role="status" aria-live="polite"></p>
+      <div class="spots-list" id="active-spots-list"></div>
+    </section>
+
+    <section class="restored-box" id="better-together" aria-labelledby="restored-title">
+      <div class="restored-intro">
+        <p class="kicker">Community log</p>
+        <h2 id="restored-title">Places we have already cleared</h2>
+        <p>Every small sweep keeps plastic out of our drains and shoreline.</p>
+      </div>
+      <ul class="restored-items" id="restored-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand-wrap">
+      <svg class="brand-logo" width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 4C16.536 4 4 16.536 4 32C4 47.464 16.536 60 32 60C47.464 60 60 47.464 60 32C60 22 54 12 44 7C39 4.8 35.5 4 32 4Z" fill="#1F4D3B"/>
+        <path d="M32 14C25 22 23 30 27 38C31 32 36 26 32 14Z" fill="#D7ED9F"/>
+        <path d="M33 21C39 24 43 30 40 37C36 33 33 28 33 21Z" fill="#F2DBA4"/>
+        <path d="M14 43C20 39 26 45 32 42C38 39 44 45 50 42" stroke="#FFFDF8" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M18 50C23 47 28 51 33 49C38 47 43 51 47 49" stroke="#C85D3B" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <p><strong>MtaaClean Mombasa</strong> — Built by neighbours for the streets, drains, and shoreline we call home.</p>
+    </div>
+    <p class="footer-note">Sign-ups and new spots are saved locally on your browser.</p>
+  </footer>
+
+  <!-- Modal 1: Neighbor Sign-up -->
+  <dialog class="sheet-modal" id="help-modal" aria-labelledby="modal-title">
+    <form class="sheet-form" id="help-form">
+      <p class="kicker" id="modal-area"></p>
+      <h2 id="modal-title"></h2>
+      <p class="modal-desc" id="modal-reason"></p>
+
+      <label for="helper-name">Your first name (optional)</label>
+      <input id="helper-name" type="text" placeholder="e.g. Fatma, Brian, Hassan" />
+
+      <label for="helper-note">What are you bringing or how long can you stay?</label>
+      <input id="helper-note" type="text" placeholder="e.g. Bringing 3 gunny bags, staying till 8:30 AM" />
+
+      <div class="modal-buttons">
+        <button class="btn btn-primary" type="submit">Count me in</button>
+        <button class="btn btn-ghost" type="button" id="cancel-modal">Not right now</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal 2: Add a Local Spot -->
+  <dialog class="sheet-modal" id="add-modal" aria-labelledby="add-modal-title">
+    <form class="sheet-form" id="add-form">
+      <p class="kicker">Add to the noticeboard</p>
+      <h2 id="add-modal-title">Point out a spot that needs care</h2>
+      <p class="modal-desc">Tell neighbours where to meet and what needs clearing.</p>
+
+      <label for="new-area">Neighbourhood</label>
+      <select id="new-area" required>
+        <option value="Tudor Creek">Tudor Creek</option>
+        <option value="Old Town">Old Town</option>
+        <option value="Kongowea">Kongowea</option>
+        <option value="Likoni">Likoni</option>
+        <option value="Nyali">Nyali</option>
+      </select>
+
+      <label for="new-title">Spot &amp; meeting point</label>
+      <input id="new-title" type="text" placeholder="e.g. Drain line behind Kongowea stage" required />
+
+      <label for="new-reason">When &amp; what needs doing</label>
+      <input id="new-reason" type="text" placeholder="e.g. Sunday 8:00 AM — clear plastic bottles before the rain" required />
+
+      <div class="modal-buttons">
+        <button class="btn btn-primary" type="submit">Post to noticeboard</button>
+        <button class="btn btn-ghost" type="button" id="cancel-add-modal">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
